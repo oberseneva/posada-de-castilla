@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posada de Castilla • Nochebuena в Кастилии и Леоне</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap');
+
+        :root {
+            --oak-dark: #130905;
+            --oak-mid: #28150b;
+            --ribera-wine: #6b1122;
+            --parchment: #f6ebd5;
+            --gold: #eab308;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--oak-dark);
+            color: #f8eedc;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-storybook {
+            font-family: 'Cormorant Infant', Georgia, serif;
+        }
+
+        /* Parchment & Wood Surfaces */
+        .parchment-scroll {
+            background: radial-gradient(circle at top left, #fcf6ea 0%, #f3e3c3 68%, #e2c99d 100%);
+            color: #2b170b;
+            border: 2px solid #9a5b25;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72), inset 0 0 18px rgba(154, 91, 37, 0.2);
+        }
+
+        .wood-bar {
+            background: linear-gradient(180deg, #2b170c 0%, #190c06 100%);
+            border: 1.5px solid #63391b;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 220, 160, 0.14);
+        }
+
+        .container-main {
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        /* Header */
+        header.top-header {
+            position: relative;
+            z-index: 30;
+            padding-top: 8px;
+            padding-bottom: 4px;
+        }
+
+        .header-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .brand-emblem {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: #4a101d;
+            border: 1px solid rgba(245, 158, 11, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #fbbf24;
+        }
+
+        .brand-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fde68a;
+            margin: 0;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: rgba(251, 191, 36, 0.78);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 560px) {
+            .brand-sub { display: none; }
+        }
+
+        .sound-btn {
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: #3c1418;
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.15s;
+        }
+
+        .sound-btn:hover {
+            background: #521b21;
+        }
+
+        .act-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            padding-top: 5px;
+            margin-top: 5px;
+            border-top: 1px solid rgba(120, 53, 15, 0.45);
+        }
+
+        .act-pill {
+            flex: 1;
+            padding: 4px 4px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .act-pill-active {
+            background: #f59e0b;
+            color: #29150a;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+        }
+
+        .act-pill-unlocked {
+            background: #4a101d;
+            color: #fde68a;
+            border-color: rgba(245, 158, 11, 0.4);
+            cursor: pointer;
+        }
+
+        .act-pill-unlocked:hover {
+            background: #6b1122;
+        }
+
+        .act-pill-locked {
+            background: rgba(28, 25, 23, 0.65);
+            color: rgba(245, 158, 11, 0.38);
+            border-color: rgba(120, 53, 15, 0.3);
+            cursor: not-allowed;
+        }
+
+        /* Recipe Scroll Box Above Kitchen */
+        .recipe-card {
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+        }
+
+        .recipe-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .recipe-title-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .recipe-title-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #6b1122;
+            margin: 0;
+            line-height: 1.25;
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        .toggle-scroll-btn {
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #6b1122;
+            color: #fef3c7;
+            border: none;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.15s;
+        }
+
+        .toggle-scroll-btn:hover {
+            background: #881337;
+        }
+
+        .recipe-scroll-container {
+            max-height: 178px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            overscroll-behavior: contain;
+            margin-top: 8px;
+            padding-top: 8px;
+            padding-right: 4px;
+            border-top: 1px solid rgba(146, 64, 14, 0.25);
+            font-size: 12px;
+        }
+
+        .recipe-lore-box {
+            font-style: italic;
+            color: #29150a;
+            background: rgba(107, 17, 34, 0.1);
+            padding: 7px 10px;
+            border-radius: 10px;
+            border-left: 3px solid #6b1122;
+            line-height: 1.4;
+            margin: 6px 0;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 4px 0 2px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            line-height: 1.3;
+        }
+
+        .step-done {
+            background: rgba(6, 95, 70, 0.15);
+            color: #064e3b;
+            text-decoration: line-through;
+            opacity: 0.78;
+        }
+
+        .step-active {
+            background: rgba(245, 158, 11, 0.32);
+            font-weight: 700;
+            color: #451a03;
+            border: 1px solid rgba(180, 83, 9, 0.55);
+        }
+
+        .step-pending {
+            background: rgba(120, 53, 15, 0.06);
+            color: #292524;
+        }
+
+        /* Scene Card */
+        .scene-frame {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(180, 83, 9, 0.8);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8);
+            background: #160c06;
+        }
+
+        .scene-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Vertical Stacked Dish Completion Card (No overlapping!) */
+        .dish-complete-card {
+            padding: 14px 16px;
+            border-top: 3px solid #b45309;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .dish-complete-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .dish-complete-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            background: #6b1122;
+            border: 2px solid #f59e0b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .dish-complete-text {
+            margin: 0;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #1c1917;
+            line-height: 1.35;
+            word-break: break-word;
+        }
+
+        .btn-full-width {
+            width: 100%;
+            display: block;
+            text-align: center;
+        }
+
+        /* Badges & Buttons */
+        .badge-act {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(107, 17, 34, 0.15);
+            color: #6b1122;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .btn-gold {
+            padding: 11px 20px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%);
+            color: #29150a;
+            font-weight: 800;
+            font-size: 13.5px;
+            border: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            transition: transform 0.12s, filter 0.15s;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        .btn-wine {
+            padding: 11px 20px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #6b1122 0%, #991b1b 100%);
+            color: #fef3c7;
+            font-weight: 800;
+            font-size: 13.5px;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: transform 0.12s, filter 0.15s;
+        }
+
+        .btn-wine:hover {
+            filter: brightness(1.1);
+        }
+
+        /* Animations */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.94; }
+            25% { transform: scale(1.05, 0.96) rotate(1.5deg); opacity: 1; }
+            50% { transform: scale(0.96, 1.04) rotate(-1.5deg); opacity: 0.88; }
+            75% { transform: scale(1.04, 0.98) rotate(1deg); opacity: 0.98; }
+        }
+        .flame-anim { transform-origin: bottom center; animation: flicker 2.1s infinite ease-in-out; }
+        .flame-anim-fast { transform-origin: bottom center; animation: flicker 1.3s infinite ease-in-out alternate; }
+
+        @keyframes steamRise {
+            0% { transform: translateY(0) scale(0.85); opacity: 0; }
+            35% { opacity: 0.78; }
+            100% { transform: translateY(-24px) scale(1.18); opacity: 0; }
+        }
+        .steam-1 { animation: steamRise 2.6s infinite ease-out; }
+        .steam-2 { animation: steamRise 2.6s infinite ease-out 0.85s; }
+        .steam-3 { animation: steamRise 2.6s infinite ease-out 1.7s; }
+
+        @keyframes boilBubble {
+            0%, 100% { transform: scale(0.7); opacity: 0.35; }
+            50% { transform: scale(1.35); opacity: 0.95; }
+        }
+        .bubble-1 { transform-origin: center; animation: boilBubble 1.1s infinite ease-in-out; }
+        .bubble-2 { transform-origin: center; animation: boilBubble 1.35s infinite ease-in-out 0.4s; }
+        .bubble-3 { transform-origin: center; animation: boilBubble 0.95s infinite ease-in-out 0.75s; }
+
+        @keyframes handReach {
+            0% { transform: translate(0, 0) scale(1); }
+            45% { transform: translate(var(--reach-x, 0px), var(--reach-y, -35px)) scale(1.04); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        .hand-action-anim {
+            animation: handReach 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes chopMotion {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-14px) rotate(-14deg); }
+            50% { transform: translateY(4px) rotate(6deg); }
+            75% { transform: translateY(-10px) rotate(-10deg); }
+        }
+        .chop-anim {
+            animation: chopMotion 0.44s ease-in-out;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .pop-in { animation: popIn 0.32s ease-out forwards; }
+
+        @keyframes pulseTarget {
+            0%, 100% { filter: drop-shadow(0 0 3px rgba(250, 204, 21, 0.45)); }
+            50% { filter: drop-shadow(0 0 11px rgba(250, 204, 21, 0.95)); }
+        }
+        .pov-clickable {
+            cursor: pointer;
+            transition: filter 0.18s ease;
+        }
+        .pov-clickable:hover {
+            filter: drop-shadow(0 0 9px rgba(253, 224, 71, 0.92));
+        }
+        .pov-pulse-hint {
+            animation: pulseTarget 2s infinite ease-in-out;
+        }
+
+        @keyframes warmGlowPulse {
+            0%, 100% { opacity: 0.72; }
+            50% { opacity: 1; }
+        }
+        .warmth-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            background: radial-gradient(circle at 50% 52%, rgba(251, 146, 60, 0.28) 0%, rgba(180, 83, 9, 0.14) 55%, rgba(120, 53, 15, 0) 100%);
+            animation: warmGlowPulse 3.2s infinite ease-in-out;
+        }
+        .hidden { display: none !important; }
+
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 35;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Warmth Overlay when pilgrim drinks spiced wine/mosto in Act I -->
+    <div id="warmthScreenOverlay" class="warmth-overlay hidden"></div>
+
+    <!-- Ambient Snowfall Canvas -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- 1. COMPACT TOP HEADER -->
+    <header class="top-header container-main">
+        <div class="wood-bar" style="border-radius: 14px; padding: 6px 12px;">
+            <div class="header-top-row">
+                <div class="brand-wrap">
+                    <div class="brand-emblem">
+                        <svg width="15" height="15" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M16 26 L6 15 C6 9 11 5 16 5 C21 5 26 9 26 15 L16 26 Z" fill="#b45309" fill-opacity="0.45" stroke-linejoin="round"/>
+                            <path d="M16 25 L10 10 M16 25 L14 7 M16 25 L18 7 M16 25 L22 10" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h1 class="font-storybook brand-title">Posada de Castilla</h1>
+                    <span class="brand-sub">• Nochebuena в Кастилии и Леоне</span>
+                </div>
+
+                <button onclick="toggleAudio()" title="Включить или выключить звук" class="sound-btn">
+                    <span id="soundIcon" style="display:inline-flex;align-items:center;"></span>
+                    <span id="soundLabel">Звук: Вкл</span>
+                </button>
+            </div>
+
+            <nav aria-label="Ход истории" class="act-nav">
+                <button onclick="tryJumpAct(0)" id="step-pill-0" class="act-pill">I. Таверна</button>
+                <span style="color:#d97706;font-size:9px;">✦</span>
+                <button onclick="tryJumpAct(1)" id="step-pill-1" class="act-pill">II. Кухня</button>
+                <span style="color:#d97706;font-size:9px;">✦</span>
+                <button onclick="tryJumpAct(2)" id="step-pill-2" class="act-pill">III. Стол</button>
+                <span style="color:#d97706;font-size:9px;">✦</span>
+                <button onclick="tryJumpAct(3)" id="step-pill-3" class="act-pill">IV. Пир</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main id="appStage" class="container-main" style="position:relative; z-index:20; flex:1; padding-top:4px; padding-bottom:6px;">
+        <!-- Rendered dynamically -->
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer style="position:relative; z-index:20; text-align:center; padding:6px 12px; font-size:11px; color:rgba(252,211,77,0.55);">
+        ¡Feliz Navidad y Buen Camino! • Кастилия и Леон
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. PROCEDURAL WEB AUDIO ENGINE (Enabled by default)
+           ========================================================================= */
+        const SoundEngine = {
+            ctx: null,
+            enabled: true,
+            fireNode: null,
+
+            init() {
+                if (this.ctx) return;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) this.ctx = new AudioCtx();
+            },
+
+            unlockIfNeeded() {
+                if (!this.enabled) return;
+                this.init();
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().then(() => {
+                        if (this.enabled && !this.fireNode) this.startFireplace();
+                    }).catch(() => {});
+                } else if (this.enabled && !this.fireNode) {
+                    this.startFireplace();
+                }
+            },
+
+            toggle() {
+                this.init();
+                this.enabled = !this.enabled;
+                if (this.enabled) {
+                    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+                    this.startFireplace();
+                    this.playChime(523.25, 0.25);
+                } else {
+                    this.stopFireplace();
+                }
+                return this.enabled;
+            },
+
+            startFireplace() {
+                if (!this.ctx || this.fireNode || !this.enabled) return;
+                const bufferSize = this.ctx.sampleRate * 3;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                let lastOut = 0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    data[i] = (lastOut + (0.02 * white)) / 1.02;
+                    lastOut = data[i];
+                    data[i] *= 0.26;
+                    if (Math.random() < 0.00045) data[i] += (Math.random() * 2 - 1) * 0.35;
+                }
+                this.fireNode = this.ctx.createBufferSource();
+                this.fireNode.buffer = buffer;
+                this.fireNode.loop = true;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 370;
+
+                const gain = this.ctx.createGain();
+                gain.gain.value = 0.18;
+
+                this.fireNode.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.ctx.destination);
+                this.fireNode.start();
+            },
+
+            stopFireplace() {
+                if (this.fireNode) {
+                    try { this.fireNode.stop(); } catch (e) {}
+                    this.fireNode = null;
+                }
+            },
+
+            playChop() {
+                this.unlockIfNeeded();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(55, now + 0.09);
+                gain.gain.setValueAtTime(0.26, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.11);
+            },
+
+            playSplash() {
+                this.unlockIfNeeded();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(290, now);
+                osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.21);
+            },
+
+            playChime(freq = 659.25, duration = 0.4) {
+                this.unlockIfNeeded();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.12, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration);
+            },
+
+            playSuccessChord() {
+                this.unlockIfNeeded();
+                if (!this.enabled) return;
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                    setTimeout(() => this.playChime(f, 0.65), i * 90);
+                });
+            },
+
+            playError() {
+                this.unlockIfNeeded();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(160, now);
+                osc.frequency.linearRampToValueAtTime(120, now + 0.2);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.23);
+            }
+        };
+
+        function updateSoundButtonUI() {
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            if (!icon || !label) return;
+            if (SoundEngine.enabled) {
+                icon.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="#fde68a" fill-opacity="0.35"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14" stroke-linecap="round"/></svg>`;
+                label.textContent = 'Звук: Вкл';
+            } else {
+                icon.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6" stroke-linecap="round"/></svg>`;
+                label.textContent = 'Звук: Выкл';
+            }
+        }
+
+        function toggleAudio() {
+            SoundEngine.toggle();
+            updateSoundButtonUI();
+        }
+
+        ['pointerdown', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, () => SoundEngine.unlockIfNeeded(), { passive: true });
+        });
+
+        /* =========================================================================
+           2. RECIPES & PANTRY DATA
+           ========================================================================= */
+        const RECIPES = [
+            {
+                id: 'sopa',
+                title: 'Блюдо 1: Кастильский чесночный суп (Sopa de ajo)',
+                cleanTitle: 'Кастильский чесночный суп (Sopa de ajo)',
+                shortName: 'Sopa de ajo',
+                ingredientsSummary: 'Вчерашний хлеб, чеснок, копчёная паприка, бульон, яйцо.',
+                lore: 'Согревающий суп пастухов и паломников Пути Святого Иакова, где яйцо заваривается прямо в горячем ароматном бульоне.',
+                steps: [
+                    { itemId: 'bread', action: 'prep_then_pot', prepLabel: 'Нарезать ломтями на доске', potLabel: 'Отправить в котёл' },
+                    { itemId: 'garlic', action: 'prep_then_pot', prepLabel: 'Измельчить на доске', potLabel: 'Отправить в котёл' },
+                    { itemId: 'paprika', action: 'direct_pot', potLabel: 'Добавить в котёл' },
+                    { itemId: 'broth', action: 'direct_pot', potLabel: 'Влить в котёл' },
+                    { itemId: 'egg', action: 'direct_pot', potLabel: 'Разбить в кипящий бульон' }
+                ]
+            },
+            {
+                id: 'lechazo',
+                title: 'Блюдо 2: Лечасо асадо (Lechazo asado)',
+                cleanTitle: 'Лечасо асадо (Lechazo asado)',
+                shortName: 'Lechazo asado',
+                ingredientsSummary: 'Молочный ягнёнок, чеснок, розмарин, оливковое масло, крупная соль.',
+                lore: 'Главная рождественская гордость Вальядолида и всей Старой Кастилии — нежный молочный ягнёнок, томлённый в дровяной печи до хрустящей золотистой корочки.',
+                steps: [
+                    { itemId: 'lamb', action: 'direct_pot', potLabel: 'Положить в форму/котёл' },
+                    { itemId: 'garlic', action: 'prep_then_pot', prepLabel: 'Очистить на доске', potLabel: 'Добавить к ягнёнку' },
+                    { itemId: 'rosemary', action: 'prep_then_pot', prepLabel: 'Подготовить на доске', potLabel: 'Добавить к ягнёнку' },
+                    { itemId: 'olive_oil', action: 'direct_pot', potLabel: 'Полить оливковым маслом' },
+                    { itemId: 'salt', action: 'direct_pot', potLabel: 'Посолить и запечь до корочки' }
+                ]
+            },
+            {
+                id: 'yemas',
+                title: 'Блюдо 3: Йемас де Санта-Тереза (Yemas de Santa Teresa)',
+                cleanTitle: 'Йемас де Санта-Тереза (Yemas de Santa Teresa)',
+                shortName: 'Yemas de Santa Teresa',
+                ingredientsSummary: 'Яичные желтки, сахар, вода (сироп), корица и лимонная цедра.',
+                lore: 'Знаменитые монастырские сладости из города Авила — нежные золотистые шарики, появившиеся благодаря старинным рецептам монахинь.',
+                steps: [
+                    { itemId: 'egg', action: 'prep_then_pot', prepLabel: 'Отделить желтки на доске', potLabel: 'Отправить в котёл' },
+                    { itemId: 'sugar', action: 'direct_pot', potLabel: 'Всыпать в котёл' },
+                    { itemId: 'water', action: 'direct_pot', potLabel: 'Влить для густого сиропа' },
+                    { itemId: 'cinnamon', action: 'direct_pot', potLabel: 'Добавить корицу в котёл' },
+                    { itemId: 'lemon', action: 'prep_then_pot', prepLabel: 'Снять цедру на доске', potLabel: 'Добавить и скатать шарики' }
+                ]
+            }
+        ];
+
+        const PANTRY_ITEMS = [
+            { id: 'bread', name: 'Вчерашний хлеб', x: 52, y: 112, w: 68, h: 38 },
+            { id: 'garlic', name: 'Чеснок', x: 54, y: 172, w: 54, h: 38 },
+            { id: 'paprika', name: 'Паприка', x: 124, y: 110, w: 46, h: 48 },
+            { id: 'broth', name: 'Бульон', x: 118, y: 174, w: 54, h: 54 },
+            { id: 'egg', name: 'Яйца', x: 48, y: 238, w: 68, h: 42 },
+            { id: 'apple_decoy', name: 'Яблоки', x: 124, y: 242, w: 50, h: 38, decoyHint: 'Яблоки не входят в кастильский рецепт.' },
+
+            { id: 'lamb', name: 'Ягнёнок Lechazo', x: 455, y: 108, w: 94, h: 48 },
+            { id: 'rosemary', name: 'Розмарин', x: 420, y: 166, w: 56, h: 40 },
+            { id: 'olive_oil', name: 'Масло', x: 488, y: 164, w: 38, h: 56 },
+            { id: 'salt', name: 'Соль', x: 534, y: 172, w: 44, h: 44 },
+
+            { id: 'sugar', name: 'Сахар', x: 416, y: 228, w: 44, h: 42 },
+            { id: 'water', name: 'Вода', x: 468, y: 226, w: 44, h: 48 },
+            { id: 'cinnamon', name: 'Корица', x: 518, y: 228, w: 50, h: 28 },
+            { id: 'lemon', name: 'Лимон', x: 520, y: 260, w: 46, h: 30 }
+        ];
+
+        const FEAST_LIST = [
+            {
+                id: 'sopa',
+                shortLabel: 'Sopa de ajo',
+                label: 'Кастильский чесночный суп (Sopa de ajo)',
+                desc: 'Согревающий суп пастухов и паломников Пути Святого Иакова, где яйцо заваривается прямо в горячем ароматном бульоне.'
+            },
+            {
+                id: 'lechazo',
+                shortLabel: 'Lechazo asado',
+                label: 'Лечасо асадо (Lechazo asado)',
+                desc: 'Главная рождественская гордость Вальядолида и всей Старой Кастилии — нежный молочный ягнёнок, томлённый в дровяной печи до хрустящей золотистой корочки.'
+            },
+            {
+                id: 'yemas',
+                shortLabel: 'Yemas de Ávila',
+                label: 'Йемас де Санта-Тереза (Yemas de Santa Teresa)',
+                desc: 'Знаменитые монастырские сладости из города Авила — нежные золотистые шарики, появившиеся благодаря старинным рецептам монахинь.'
+            },
+            {
+                id: 'tapas',
+                shortLabel: 'Закуски',
+                label: 'Тарелка кастильских закусок',
+                desc: 'Выдержанный хамон, овечий сыр из Саморы (Queso Zamorano) и знаменитая кровяная колбаса морсилья из Бургоса (Morcilla de Burgos с рисом и специями).'
+            },
+            {
+                id: 'sweets',
+                shortLabel: 'Turrón и сладости',
+                label: 'Рождественские сладости к столу',
+                desc: 'Миндальный туррон (Turrón), рассыпчатые польвороны и мантекадо (Polvorones y mantecados).'
+            },
+            {
+                id: 'drinks',
+                shortLabel: 'Рибера и mosto',
+                label: 'Напитки кастильского застолья',
+                desc: 'Кувшин и бутылка красного вина Рибера-дель-Дуэро (Ribera del Duero) и тёплый виноградный mosto / пряный травяной отвар.'
+            }
+        ];
+
+        const state = {
+            act: 0,
+            maxUnlockedAct: 0,
+
+            // Act I Tavern
+            warmDrinkConsumed: false,
+            donRodrigoLine: '«¡Bienvenido, путник! Холод на Камино пробирает до костей. Согреешься у очага или сразу повяжешь фартук к ужину?»',
+
+            // Act II Kitchen
+            recipeIdx: 0,
+            stepIdx: 0,
+            completedDishes: [],
+            scrollOpen: true,
+            recipeScrollTop: 0,
+            shouldResetRecipeScroll: true,
+            selectedItemId: null,
+            boardItem: null,
+            potContents: [],
+            potStirCount: 0,
+            potColor: '#78350f',
+            eggPoachedInPot: false,
+            roastingFinished: false,
+            kitchenNotice: '',
+
+            // Hand animation
+            handReachX: 0,
+            handReachY: 0,
+            handTriggerKey: 0,
+            knifeChopping: false,
+
+            // Act III Table Setting
+            tablecloth: false,
+            tableware: false,
+            decorations: false,
+
+            // Act IV Feast
+            feastPlaced: {
+                sopa: false,
+                lechazo: false,
+                yemas: false,
+                tapas: false,
+                sweets: false,
+                drinks: false
+            },
+            candlesLitAndSeated: false,
+            activeDishPopupId: null
+        };
+
+        /* =========================================================================
+           3. SCROLL PRESERVATION HELPER FOR RECIPE SCROLLBOX
+           ========================================================================= */
+        function captureRecipeScroll() {
+            const box = document.getElementById('recipeScrollContainer');
+            if (box) {
+                state.recipeScrollTop = box.scrollTop;
+            }
+        }
+
+        function restoreRecipeScroll() {
+            const box = document.getElementById('recipeScrollContainer');
+            if (!box) return;
+            if (state.shouldResetRecipeScroll) {
+                box.scrollTop = 0;
+                state.recipeScrollTop = 0;
+                state.shouldResetRecipeScroll = false;
+            } else {
+                box.scrollTop = state.recipeScrollTop;
+            }
+        }
+
+        function onRecipeScrollEvent(el) {
+            state.recipeScrollTop = el.scrollTop;
+        }
+
+        function updateWarmthVisual() {
+            const el = document.getElementById('warmthScreenOverlay');
+            if (!el) return;
+            if (state.act === 0 && state.warmDrinkConsumed) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        function triggerHandReach(targetX = 300, targetY = 180) {
+            state.handReachX = Math.max(-95, Math.min(95, (targetX - 300) * 0.35));
+            state.handReachY = Math.max(-70, Math.min(-15, (targetY - 310) * 0.28));
+            state.handTriggerKey++;
+        }
+
+        function goToAct(n) {
+            state.act = n;
+            if (n > state.maxUnlockedAct) state.maxUnlockedAct = n;
+            state.selectedItemId = null;
+            state.boardItem = null;
+            state.kitchenNotice = '';
+            state.activeDishPopupId = null;
+            if (n === 1) {
+                state.scrollOpen = true;
+                state.recipeScrollTop = 0;
+                state.shouldResetRecipeScroll = true;
+            }
+            SoundEngine.playChime(587.33, 0.35);
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function tryJumpAct(n) {
+            if (n <= state.maxUnlockedAct) {
+                goToAct(n);
+            }
+        }
+
+        function toggleRecipeScroll() {
+            captureRecipeScroll();
+            state.scrollOpen = !state.scrollOpen;
+            render();
+        }
+
+        /* =========================================================================
+           4. FIRST-PERSON HANDS OVERLAY (SVG viewBox="0 0 600 320")
+           ========================================================================= */
+        function getFirstPersonHandsSVG(heldItemId = null, isChopping = false) {
+            const animClass = state.handTriggerKey > 0 ? 'hand-action-anim' : '';
+            const heldLabels = {
+                bread: 'Хлеб',
+                garlic: 'Чеснок',
+                paprika: 'Паприка',
+                broth: 'Бульон',
+                egg: 'Яйцо',
+                lamb: 'Лечасо',
+                rosemary: 'Розмарин',
+                olive_oil: 'Масло',
+                salt: 'Соль',
+                sugar: 'Сахар',
+                water: 'Вода',
+                cinnamon: 'Корица',
+                lemon: 'Лимон'
+            };
+
+            return `
+            <g id="povHandsGroup" class="${animClass}" style="--reach-x:${state.handReachX}px; --reach-y:${state.handReachY}px; pointer-events:none;">
+                <g transform="translate(115, 272) scale(0.76)">
+                    <path d="M-30 110 L25 22 L75 35 L45 110 Z" fill="#4a101d" stroke="#2a0810" stroke-width="2.5"/>
+                    <path d="M22 24 L76 36 L81 23 L27 11 Z" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+                    <path d="M30 13 C32 -6 46 -14 60 -8 C74 -3 80 12 75 24 Z" fill="#ecc098" stroke="#8c5832" stroke-width="1.8"/>
+                    <path d="M40 -8 L43 -20 M50 -10 L54 -22 M60 -8 L65 -19" stroke="#8c5832" stroke-width="2" stroke-linecap="round"/>
+                </g>
+
+                <g transform="translate(425, 272) scale(0.76)" class="${isChopping ? 'chop-anim' : ''}">
+                    <path d="M95 110 L40 22 L-10 35 L20 110 Z" fill="#4a101d" stroke="#2a0810" stroke-width="2.5"/>
+                    <path d="M43 24 L-11 36 L-16 23 L38 11 Z" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+                    <path d="M35 13 C33 -6 19 -14 5 -8 C-9 -3 -15 12 -10 24 Z" fill="#ecc098" stroke="#8c5832" stroke-width="1.8"/>
+                    <path d="M25 -8 L22 -20 M15 -10 L11 -22 M5 -8 L0 -19" stroke="#8c5832" stroke-width="2" stroke-linecap="round"/>
+
+                    ${heldItemId && heldLabels[heldItemId] ? `
+                    <g transform="translate(-44, -40)">
+                        <rect x="0" y="0" width="124" height="26" rx="13" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                        <text x="62" y="17" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#451a03">
+                            ${heldLabels[heldItemId]}
+                        </text>
+                    </g>` : ''}
+                </g>
+            </g>`;
+        }
+
+        /* =========================================================================
+           5. ACT I — TAVERN «POSADA DE CASTILLA» (TWO INTERACTIVE CHOICES ONLY)
+           ========================================================================= */
+        function renderAct0() {
+            return `
+            <div class="pop-in">
+                <div class="scene-frame">
+                    <svg viewBox="0 0 600 320" class="scene-svg" role="img" aria-label="Вход в кастильскую таверну Posada de Castilla от первого лица">
+                        <defs>
+                            <radialGradient id="tavernHearth" cx="50%" cy="48%" r="${state.warmDrinkConsumed ? '70%' : '54%'}">
+                                <stop offset="0%" stop-color="#ff9e2c" stop-opacity="${state.warmDrinkConsumed ? '0.88' : '0.6'}"/>
+                                <stop offset="55%" stop-color="#b45309" stop-opacity="${state.warmDrinkConsumed ? '0.36' : '0.2'}"/>
+                                <stop offset="100%" stop-color="#160c06" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="oakTablePOV" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#5c3419"/>
+                                <stop offset="100%" stop-color="#2e180b"/>
+                            </linearGradient>
+                        </defs>
+
+                        <rect width="600" height="320" fill="#231913"/>
+                        <path d="M-20 240 Q150 -8 300 16 Q450 -8 620 240" fill="none" stroke="#3b2e25" stroke-width="22"/>
+                        <ellipse cx="300" cy="158" rx="285" ry="152" fill="url(#tavernHearth)"/>
+
+                        <!-- Snowy Window with Cathedral Silhouette -->
+                        <g transform="translate(38, 36) scale(0.75)">
+                            <path d="M0 160 L0 58 Q68 0 136 58 L136 160 Z" fill="#0c192c" stroke="#44382f" stroke-width="8"/>
+                            <polygon points="34,136 40,84 46,136" fill="#1e293b"/>
+                            <polygon points="48,136 54,78 60,136" fill="#1e293b"/>
+                            <rect x="64" y="102" width="26" height="34" fill="#1e293b"/>
+                            <path d="M0 136 Q68 124 136 136 L136 160 L0 160 Z" fill="#f8fafc"/>
+                            <line x1="68" y1="18" x2="68" y2="160" stroke="#292524" stroke-width="4"/>
+                            <line x1="0" y1="92" x2="136" y2="92" stroke="#292524" stroke-width="4"/>
+                            <path d="M-6 58 Q68 20 142 58" stroke="#166534" stroke-width="9" fill="none" stroke-linecap="round"/>
+                            <circle cx="68" cy="38" r="5" fill="#dc2626"/>
+                        </g>
+
+                        <!-- Stone Fireplace -->
+                        <g transform="translate(206, 44) scale(0.75)">
+                            <polygon points="25,0 225,0 250,78 0,78" fill="#44403c" stroke="#292524" stroke-width="3"/>
+                            <rect x="-10" y="74" width="270" height="15" rx="4" fill="#5c3419"/>
+                            <circle cx="125" cy="38" r="19" fill="#6b1122" stroke="#eab308" stroke-width="2.5"/>
+                            <path d="M125 48 L115 37 C115 31 120 27 125 27 C130 27 135 31 135 37 L125 48 Z" fill="#fbbf24"/>
+                            <rect x="8" y="89" width="46" height="140" fill="#57534e"/>
+                            <rect x="196" y="89" width="46" height="140" fill="#57534e"/>
+                            <path d="M54 229 L54 128 Q125 98 196 128 L196 229 Z" fill="#120703"/>
+                            <g class="flame-anim">
+                                <path d="M84 215 C78 178 108 158 125 130 C142 158 172 178 166 215 Z" fill="#ea580c"/>
+                                <path d="M98 215 C94 188 112 172 125 152 C138 172 156 188 152 215 Z" fill="#f59e0b"/>
+                                <path d="M110 215 C108 198 118 188 125 176 C132 188 142 198 140 215 Z" fill="#fef08a"/>
+                            </g>
+                        </g>
+
+                        <!-- Innkeeper Don Rodrigo with Wine Pitcher -->
+                        <g transform="translate(432, 82) scale(0.75)">
+                            <path d="M22 88 C22 60 98 60 98 88 L108 190 L12 190 Z" fill="#6b1122"/>
+                            <path d="M35 82 L85 82 L90 190 L30 190 Z" fill="#f5ebd6"/>
+                            <circle cx="60" cy="46" r="24" fill="#ecc098"/>
+                            <path d="M36 46 C36 72 84 72 84 46 C76 56 44 56 36 46 Z" fill="#57534e"/>
+                            <circle cx="52" cy="40" r="2.5" fill="#1c1917"/>
+                            <circle cx="68" cy="40" r="2.5" fill="#1c1917"/>
+                            <path d="M51 51 Q60 58 69 51" stroke="#7f1d1d" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <ellipse cx="60" cy="25" rx="26" ry="8" fill="#292524"/>
+                            <ellipse cx="14" cy="145" rx="14" ry="18" fill="#b45309" stroke="#7c2d12" stroke-width="2"/>
+                            <rect x="8" y="122" width="12" height="7" fill="#9a3412"/>
+                        </g>
+
+                        <!-- Foreground Oak Counter -->
+                        <polygon points="0,220 600,220 600,320 0,320" fill="url(#oakTablePOV)" stroke="#3b2010" stroke-width="3"/>
+
+                        <!-- Item 1: Clay Mug of Warm Spiced Wine/Mosto -->
+                        ${!state.warmDrinkConsumed ? `
+                        <g onclick="warmUpAtHearth()" class="pov-clickable pov-pulse-hint" transform="translate(182, 224) scale(0.8)">
+                            <ellipse cx="45" cy="52" rx="34" ry="9" fill="#29150a"/>
+                            <path d="M22 18 L68 18 L62 50 C60 55 30 55 28 50 Z" fill="#b45309" stroke="#7c2d12" stroke-width="2.5"/>
+                            <ellipse cx="45" cy="18" rx="23" ry="7" fill="#6b1122"/>
+                            <path d="M38 8 Q33 -2 40 -12" stroke="#fde68a" stroke-width="2.5" fill="none" class="steam-1"/>
+                            <path d="M52 6 Q57 -4 50 -14" stroke="#fde68a" stroke-width="2.5" fill="none" class="steam-2"/>
+                            <rect x="-24" y="60" width="138" height="25" rx="12.5" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+                            <text x="45" y="76" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#451a03">Согреться у очага</text>
+                        </g>` : ''}
+
+                        <!-- Item 2: Folded Linen Apron -->
+                        <g onclick="putOnApronAndCook()"
+                           class="pov-clickable ${state.warmDrinkConsumed ? 'pov-pulse-hint' : ''}"
+                           transform="translate(${state.warmDrinkConsumed ? '256' : '325'}, 222) scale(0.8)">
+                            <path d="M25 14 L85 14 L98 66 L12 66 Z" fill="#faf3e3" stroke="#9a3412" stroke-width="2.5"/>
+                            <path d="M18 54 L92 54" stroke="#881337" stroke-width="4"/>
+                            <path d="M25 14 Q5 4 -10 16 M85 14 Q105 4 120 16" stroke="#d97706" stroke-width="3" fill="none"/>
+                            <rect x="-18" y="70" width="146" height="25" rx="12.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+                            <text x="55" y="86" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#29150a">Повязать фартук</text>
+                        </g>
+
+                        ${getFirstPersonHandsSVG()}
+                    </svg>
+
+                    <div class="parchment-scroll" style="padding:14px 16px; border-top:3px solid #b45309; font-size:13.5px;">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                            <span class="badge-act">Действие I • Таверна «Posada de Castilla»</span>
+                            ${state.warmDrinkConsumed ? `
+                            <span style="font-size:11.5px; font-weight:700; color:#451a03; background:rgba(251,191,36,0.45); padding:2px 10px; border-radius:999px;">
+                                Тепло очага согрело путника
+                            </span>` : ''}
+                        </div>
+                        <p style="margin:0 0 8px 0; line-height:1.5; color:#1c1917;">
+                            Ты — уставший путник, который держит путь через Кастилию и Леон. В одной из местных таверн, в которой ты остановился, уютно потрескивает очаг, а трактирщик дон Родриго приглашает тебя разделить с его семьёй рождественский ужин — Nochebuena.
+                        </p>
+                        <p style="margin:0 0 8px 0; line-height:1.5; color:#1c1917;">
+                            Ты с радостью соглашаешься и в благодарность предлагаешь свою помощь с приготовлениями. Ведь это отличная возможность познакомиться с рождественскими традициями и секретами кастильской кухни!
+                        </p>
+                        <p class="font-storybook" style="margin:0; font-style:italic; font-size:1.08rem; color:#6b1122; font-weight:700;">
+                            ${state.donRodrigoLine}
+                        </p>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function warmUpAtHearth() {
+            state.warmDrinkConsumed = true;
+            triggerHandReach(220, 240);
+            SoundEngine.playChime(440, 0.45);
+            state.donRodrigoLine = '«Хорошо согревает пряный отвар после зимней дороги! Теперь повяжи фартук на столе, и примемся за кастильские яства.»';
+            render();
+        }
+
+        function putOnApronAndCook() {
+            triggerHandReach(360, 240);
+            SoundEngine.playChime(659.25, 0.35);
+            goToAct(1);
+        }
+
+        /* =========================================================================
+           6. FINISHED DISH PORTRAIT ILLUSTRATIONS (REUSED IN ACT II & ACT IV)
+           ========================================================================= */
+        function getFinishedDishArtworkSVG(dishId) {
+            if (dishId === 'sopa') {
+                return `
+                <g>
+                    <!-- Rising Steam -->
+                    <path d="M-34 -24 Q-44 -48 -28 -72" stroke="#fef3c7" stroke-width="3.2" fill="none" stroke-linecap="round" class="steam-1"/>
+                    <path d="M0 -30 Q10 -56 -4 -80" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round" class="steam-2"/>
+                    <path d="M34 -24 Q24 -48 40 -72" stroke="#fef3c7" stroke-width="3.2" fill="none" stroke-linecap="round" class="steam-3"/>
+                    <!-- Terracotta Cazuela Bowl -->
+                    <ellipse cx="0" cy="30" rx="82" ry="22" fill="#431407" opacity="0.5"/>
+                    <path d="M-86 0 L86 0 L72 32 C66 46 -66 46 -72 32 Z" fill="#9a3412" stroke="#431407" stroke-width="2.8"/>
+                    <ellipse cx="0" cy="0" rx="86" ry="28" fill="#b45309" stroke="#7c2d12" stroke-width="2.8"/>
+                    <!-- Rich Smoked Paprika Broth -->
+                    <ellipse cx="0" cy="2" rx="75" ry="22" fill="#991b1b"/>
+                    <ellipse cx="0" cy="3" rx="69" ry="18" fill="#b91c1c"/>
+                    <!-- Toasted Bread Slices -->
+                    <g fill="#d97706" stroke="#78350f" stroke-width="1.6">
+                        <rect x="-52" y="-11" width="22" height="13" rx="4" transform="rotate(-18 -41 -4)"/>
+                        <rect x="30" y="-11" width="22" height="13" rx="4" transform="rotate(18 41 -4)"/>
+                        <rect x="-50" y="4" width="22" height="13" rx="4" transform="rotate(14 -39 10)"/>
+                        <rect x="28" y="4" width="22" height="13" rx="4" transform="rotate(-14 39 10)"/>
+                    </g>
+                    <!-- Garlic Cloves -->
+                    <ellipse cx="-22" cy="-8" rx="5.5" ry="3.2" fill="#fef3c7"/>
+                    <ellipse cx="22" cy="10" rx="5.5" ry="3.2" fill="#fef3c7"/>
+                    <!-- Poached Egg in Center -->
+                    <ellipse cx="0" cy="2" rx="24" ry="11" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+                    <ellipse cx="0" cy="1" rx="10" ry="6" fill="#f59e0b"/>
+                    <ellipse cx="-2.5" cy="-1" rx="3.5" ry="1.8" fill="#fef08a"/>
+                </g>`;
+            }
+
+            if (dishId === 'lechazo') {
+                return `
+                <g>
+                    <!-- Rising Steam -->
+                    <path d="M-40 -26 Q-50 -50 -34 -74" stroke="#fef3c7" stroke-width="3.2" fill="none" stroke-linecap="round" class="steam-1"/>
+                    <path d="M4 -32 Q16 -58 0 -82" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round" class="steam-2"/>
+                    <path d="M46 -24 Q36 -50 52 -72" stroke="#fef3c7" stroke-width="3.2" fill="none" stroke-linecap="round" class="steam-3"/>
+                    <!-- Oval Clay Roasting Dish -->
+                    <ellipse cx="0" cy="30" rx="102" ry="24" fill="#431407" opacity="0.5"/>
+                    <path d="M-104 2 L104 2 L90 32 C82 46 -82 46 -90 32 Z" fill="#9a3412" stroke="#431407" stroke-width="2.8"/>
+                    <ellipse cx="0" cy="2" rx="104" ry="30" fill="#b45309" stroke="#7c2d12" stroke-width="2.8"/>
+                    <ellipse cx="0" cy="4" rx="92" ry="24" fill="#7c2d12"/>
+                    <!-- Golden Roasted Lechazo Leg -->
+                    <path d="M-70 5 C-72 -20 -22 -25 22 -16 C48 -11 66 -4 80 -11 L86 -4 C70 7 50 16 12 18 C-30 20 -68 16 -70 5 Z"
+                          fill="#d97706" stroke="#78350f" stroke-width="2.2"/>
+                    <!-- Crispy Golden Highlights & Scoring -->
+                    <path d="M-42 -5 C-20 -12 12 -10 32 -4" stroke="#fbbf24" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                    <path d="M-30 -7 L-23 5 M-10 -9 L-3 5 M9 -8 L15 4" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- Exposed Bone Tip -->
+                    <rect x="76" y="-14" width="20" height="8" rx="4" transform="rotate(-16 82 -10)" fill="#fef3c7" stroke="#d6d3d1" stroke-width="1.4"/>
+                    <!-- Fresh Rosemary Sprigs & Roasted Garlic Bulbs -->
+                    <path d="M-28 2 L4 -7 M12 11 L44 4" stroke="#15803d" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M-21 0 L-17 -6 M-10 -3 L-6 -9 M22 9 L26 3 M33 6 L37 0" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="-52" cy="12" r="6.5" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+                    <circle cx="44" cy="13" r="6.5" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>
+                </g>`;
+            }
+
+            // Yemas de Santa Teresa
+            const yemaPositions = [
+                { x: -32, y: -5 }, { x: 0, y: -8 }, { x: 32, y: -5 },
+                { x: -38, y: 9 }, { x: -13, y: 11 }, { x: 13, y: 11 }, { x: 38, y: 9 }
+            ];
+            return `
+            <g>
+                <path d="M-22 -26 Q-30 -44 -18 -62" stroke="#fef3c7" stroke-width="2.4" fill="none" stroke-linecap="round" class="steam-1"/>
+                <path d="M22 -26 Q30 -44 18 -62" stroke="#fde68a" stroke-width="2.4" fill="none" stroke-linecap="round" class="steam-2"/>
+                <ellipse cx="0" cy="12" rx="84" ry="28" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.8"/>
+                <ellipse cx="0" cy="12" rx="68" ry="20" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 4"/>
+                ${yemaPositions.map(p => `
+                    <g transform="translate(${p.x}, ${p.y})">
+                        <path d="M-12 2 L12 2 L9 10 L-9 10 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+                        <line x1="-5" y1="2" x2="-4" y2="10" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="0" y1="2" x2="0" y2="10" stroke="#cbd5e1" stroke-width="1"/>
+                        <line x1="5" y1="2" x2="4" y2="10" stroke="#cbd5e1" stroke-width="1"/>
+                        <circle cx="0" cy="-2" r="9.5" fill="#f59e0b" stroke="#b45309" stroke-width="1.4"/>
+                        <ellipse cx="-2.5" cy="-4.5" rx="3.5" ry="2" fill="#fef08a" opacity="0.85"/>
+                    </g>
+                `).join('')}
+            </g>`;
+        }
+
+        function renderFinishedDishPortraitSVG(recipe) {
+            return `
+            <svg viewBox="0 0 600 290" class="scene-svg pop-in" role="img" aria-label="Готовое блюдо: ${recipe.cleanTitle}">
+                <defs>
+                    <radialGradient id="dishSpotlight" cx="50%" cy="46%" r="54%">
+                        <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
+                        <stop offset="55%" stop-color="#b45309" stop-opacity="0.22"/>
+                        <stop offset="100%" stop-color="#160c06" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="tableServeOak" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#693b1d"/>
+                        <stop offset="100%" stop-color="#2c1609"/>
+                    </linearGradient>
+                </defs>
+
+                <rect width="600" height="290" fill="#1b1009"/>
+                <ellipse cx="300" cy="140" rx="270" ry="130" fill="url(#dishSpotlight)"/>
+
+                <!-- Oak Serving Counter -->
+                <polygon points="0,156 600,156 600,290 0,290" fill="url(#tableServeOak)" stroke="#2b1508" stroke-width="3"/>
+                <!-- Embroidered Linen Runner -->
+                <polygon points="180,156 420,156 465,290 135,290" fill="#f6ebd5" stroke="#b45309" stroke-width="2"/>
+                <line x1="194" y1="156" x2="152" y2="290" stroke="#881337" stroke-width="2.5"/>
+                <line x1="406" y1="156" x2="448" y2="290" stroke="#881337" stroke-width="2.5"/>
+
+                <!-- Small Warm Candles on Sides -->
+                ${[108, 492].map(cx => `
+                    <g transform="translate(${cx}, 186)">
+                        <ellipse cx="0" cy="10" rx="14" ry="5" fill="#9a3412" stroke="#431407" stroke-width="1.8"/>
+                        <rect x="-5" y="-10" width="10" height="20" rx="2" fill="#fef3c7"/>
+                        <ellipse cx="0" cy="-16" rx="4" ry="6.5" fill="#fbbf24" class="flame-anim-fast"/>
+                        <circle cx="0" cy="-16" r="14" fill="#fde047" opacity="0.28"/>
+                    </g>
+                `).join('')}
+
+                <!-- Large Centerpiece Dish Portrait -->
+                <g transform="translate(300, 174) scale(1.25)">
+                    ${getFinishedDishArtworkSVG(recipe.id)}
+                </g>
+
+                <!-- Elegant Banner Above Dish -->
+                <g transform="translate(150, 16)">
+                    <rect x="0" y="0" width="300" height="26" rx="13" fill="#2b170c" fill-opacity="0.92" stroke="#eab308" stroke-width="1.8"/>
+                    <text x="150" y="17" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fde68a">
+                        ${recipe.shortName} — готово к праздничному столу
+                    </text>
+                </g>
+            </svg>`;
+        }
+
+        /* =========================================================================
+           7. ACT II — KITCHEN WITH PRESERVED SCROLL & VERTICAL COMPLETION CARD
+           ========================================================================= */
+        function renderAct1() {
+            const recipe = RECIPES[state.recipeIdx];
+            const isDishComplete = state.stepIdx >= recipe.steps.length;
+            const allDishesComplete = state.completedDishes.length === RECIPES.length;
+
+            return `
+            <div class="pop-in">
+                <!-- DEDICATED RECIPE SCROLL CARD ABOVE SCENE -->
+                <section aria-label="Свиток рецепта" class="parchment-scroll recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title-wrap">
+                            <svg width="16" height="16" style="margin-top:3px; flex-shrink:0; color:#6b1122;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M6 4h11a2 2 0 012 2v12a2 2 0 01-2 2H6" stroke-linecap="round"/>
+                                <path d="M6 4a2 2 0 00-2 2v12a2 2 0 002 2" stroke-linecap="round"/>
+                                <line x1="8" y1="9" x2="15" y2="9"/>
+                                <line x1="8" y1="13" x2="15" y2="13"/>
+                            </svg>
+                            <h2 class="font-storybook recipe-title-text">
+                                ${recipe.title} (${state.recipeIdx + 1}/3)
+                            </h2>
+                        </div>
+                        <button onclick="toggleRecipeScroll()" class="toggle-scroll-btn">
+                            ${state.scrollOpen ? 'Свернуть' : 'Открыть рецепт'}
+                        </button>
+                    </div>
+
+                    ${state.scrollOpen ? `
+                    <div id="recipeScrollContainer"
+                         onscroll="onRecipeScrollEvent(this)"
+                         class="recipe-scroll-container">
+                        <p style="margin:0 0 4px 0; color:#1c1917;">
+                            <strong>Ингредиенты:</strong> ${recipe.ingredientsSummary}
+                        </p>
+                        <div class="recipe-lore-box">
+                            <strong>Справка:</strong> ${recipe.lore}
+                        </div>
+                        <div>
+                            <p style="font-weight:800; color:#451a03; margin:4px 0;">Последовательность приготовления:</p>
+                            <ol class="step-list">
+                                ${recipe.steps.map((st, idx) => {
+                                    const itemObj = PANTRY_ITEMS.find(p => p.id === st.itemId);
+                                    const done = idx < state.stepIdx;
+                                    const active = idx === state.stepIdx;
+                                    const methodText = st.action === 'prep_then_pot' ? `${st.prepLabel} → ${st.potLabel}` : st.potLabel;
+                                    const rowClass = done ? 'step-done' : active ? 'step-active' : 'step-pending';
+                                    return `
+                                    <li class="step-item ${rowClass}">
+                                        <span>${idx + 1}. ${itemObj.name} (${methodText})</span>
+                                        <span style="font-size:10px; font-weight:800; flex-shrink:0;">${done ? 'ГОТОВО' : active ? 'СЕЙЧАС' : ''}</span>
+                                    </li>`;
+                                }).join('')}
+                            </ol>
+                        </div>
+                    </div>` : ''}
+                </section>
+
+                <!-- SCENE FRAME -->
+                <div class="scene-frame">
+                    ${isDishComplete ? renderFinishedDishPortraitSVG(recipe) : `
+                    <svg id="kitchenSvg" viewBox="0 0 600 340" class="scene-svg"
+                         ondragover="event.preventDefault()"
+                         role="img" aria-label="Кухонный верстак от первого лица: продукты, разделочная доска с ножом и кипящий котёл">
+                        <defs>
+                            <linearGradient id="workbenchOak" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#693b1d"/>
+                                <stop offset="55%" stop-color="#4e2a13"/>
+                                <stop offset="100%" stop-color="#2c1609"/>
+                            </linearGradient>
+                            <radialGradient id="hearthFireGlow" cx="50%" cy="22%" r="48%">
+                                <stop offset="0%" stop-color="#fb923c" stop-opacity="0.65"/>
+                                <stop offset="100%" stop-color="#180d07" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+
+                        <rect width="600" height="340" fill="#231710"/>
+                        <ellipse cx="300" cy="86" rx="255" ry="112" fill="url(#hearthFireGlow)"/>
+
+                        <!-- Brick Oven / Hearth Arch -->
+                        <path d="M176 124 L176 54 Q300 -8 424 54 L424 124 Z" fill="#170b05" stroke="#44382f" stroke-width="8"/>
+                        <g class="flame-anim">
+                            <path d="M236 126 C228 96 255 80 274 60 C286 82 298 68 311 58 C326 80 364 95 356 126 Z" fill="#ea580c"/>
+                            <path d="M251 126 C248 104 266 92 284 76 C300 92 334 103 330 126 Z" fill="#f59e0b"/>
+                            <path d="M268 126 C266 110 281 101 294 90 C306 101 319 110 316 126 Z" fill="#fef08a"/>
+                        </g>
+
+                        <!-- Wooden Workbench Surface -->
+                        <polygon points="0,110 600,110 600,340 0,340" fill="url(#workbenchOak)" stroke="#2b1508" stroke-width="3"/>
+                        <line x1="0" y1="164" x2="600" y2="164" stroke="#361c0c" stroke-width="1.5"/>
+                        <line x1="0" y1="224" x2="600" y2="224" stroke="#361c0c" stroke-width="1.5"/>
+                        <line x1="0" y1="288" x2="600" y2="288" stroke="#361c0c" stroke-width="1.5"/>
+
+                        <!-- CONTINUOUSLY BOILING CAULDRON / CAZUELA -->
+                        <g id="cauldronZone"
+                           onclick="handleCauldronInteract()"
+                           ondragover="event.preventDefault()"
+                           ondrop="handleDropOnCauldron(event)"
+                           class="pov-clickable"
+                           transform="translate(228, 60) scale(0.75)">
+                            <path d="M55 24 Q45 4 58 -14" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round" class="steam-1"/>
+                            <path d="M95 18 Q106 -2 92 -20" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" class="steam-2"/>
+                            <path d="M135 24 Q125 4 138 -14" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round" class="steam-3"/>
+
+                            <path d="M22 48 L168 48 L156 116 C152 132 38 132 34 116 Z"
+                                  fill="${state.recipeIdx === 0 ? '#27272a' : state.recipeIdx === 1 ? '#9a3412' : '#b45309'}"
+                                  stroke="#18181b" stroke-width="3"/>
+                            <path d="M22 62 C4 62 4 86 25 86" fill="none" stroke="#52525b" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M168 62 C186 62 186 86 165 86" fill="none" stroke="#52525b" stroke-width="6" stroke-linecap="round"/>
+
+                            <ellipse cx="95" cy="48" rx="73" ry="21" fill="${state.potColor}" stroke="#fde68a" stroke-width="2"/>
+
+                            <circle cx="68" cy="46" r="5" fill="#fef3c7" fill-opacity="0.55" class="bubble-1"/>
+                            <circle cx="105" cy="51" r="6" fill="#fef3c7" fill-opacity="0.55" class="bubble-2"/>
+                            <circle cx="126" cy="43" r="4.5" fill="#fef3c7" fill-opacity="0.55" class="bubble-3"/>
+
+                            ${renderPotContentsVisuals()}
+
+                            <g transform="rotate(${state.potStirCount % 2 === 0 ? '-18' : '14'} 135 45)">
+                                <rect x="132" y="-6" width="8" height="58" rx="4" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+                            </g>
+
+                            <rect x="20" y="126" width="150" height="22" rx="11" fill="#1c1917" fill-opacity="0.88" stroke="#f59e0b" stroke-width="1.5"/>
+                            <text x="95" y="141" text-anchor="middle" font-size="11" font-weight="bold" fill="#fde68a">
+                                ${state.recipeIdx === 0 ? 'Котёл над огнём' : state.recipeIdx === 1 ? 'Жаровня и печь' : 'Медный сотейник'}
+                            </text>
+                        </g>
+
+                        <!-- WOODEN CUTTING BOARD & KNIFE -->
+                        <g id="cuttingBoardZone"
+                           onclick="handleBoardInteract()"
+                           ondragover="event.preventDefault()"
+                           ondrop="handleDropOnBoard(event)"
+                           class="pov-clickable"
+                           transform="translate(206, 186) scale(0.75)">
+                            <rect x="0" y="10" width="250" height="118" rx="16" fill="#c2854b" stroke="#5c3419" stroke-width="3.5"/>
+                            <rect x="8" y="18" width="234" height="102" rx="11" fill="none" stroke="#854d27" stroke-width="1.5"/>
+                            <circle cx="228" cy="69" r="7" fill="#4e2a13"/>
+
+                            <g transform="translate(182, 24) rotate(14)" class="${state.knifeChopping ? 'chop-anim' : ''}">
+                                <rect x="0" y="0" width="11" height="32" rx="3" fill="#451a03"/>
+                                <path d="M1 32 L12 32 L9 84 C6 88 2 84 1 78 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+                            </g>
+
+                            ${renderBoardItemVisual()}
+
+                            <rect x="25" y="114" width="200" height="22" rx="11" fill="#29150a" stroke="#d97706" stroke-width="1.5"/>
+                            <text x="125" y="129" text-anchor="middle" font-size="11" font-weight="bold" fill="#fef3c7">
+                                ${getBoardPromptText()}
+                            </text>
+                        </g>
+
+                        <!-- PANTRY ITEMS -->
+                        ${PANTRY_ITEMS.map(item => renderPantryItemSVG(item)).join('')}
+
+                        ${getFirstPersonHandsSVG(state.selectedItemId, state.knifeChopping)}
+                    </svg>`}
+
+                    <!-- Brief Error Notice Only When Wrong Ingredient Is Chosen -->
+                    ${state.kitchenNotice && !isDishComplete ? `
+                    <div style="padding:8px 16px; background:#2b170c; border-top:1px solid rgba(180,83,9,0.6); text-align:center;">
+                        <p class="font-storybook" style="margin:0; font-style:italic; font-size:0.98rem; color:#fde68a;">${state.kitchenNotice}</p>
+                    </div>` : ''}
+
+                    <!-- VERTICAL STACKED DISH COMPLETION CARD (Zero overlapping on mobile & desktop!) -->
+                    ${isDishComplete ? `
+                    <div class="parchment-scroll pop-in dish-complete-card">
+                        <div class="dish-complete-header">
+                            <div class="dish-complete-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2.6">
+                                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <p class="font-storybook dish-complete-text">
+                                Блюдо готово: ${recipe.cleanTitle} приготовлено по всем правилам
+                            </p>
+                        </div>
+
+                        ${allDishesComplete ? `
+                        <button onclick="goToAct(2)" class="btn-gold btn-full-width">
+                            Перейти к сервировке стола ➔
+                        </button>` : `
+                        <button onclick="startNextRecipe()" class="btn-gold btn-full-width">
+                            Следующее блюдо ➔
+                        </button>`}
+                    </div>` : ''}
+                </div>
+            </div>`;
+        }
+
+        function renderPantryItemSVG(item) {
+            const isSelected = state.selectedItemId === item.id;
+            let art = '';
+            switch (item.id) {
+                case 'bread':
+                    art = `<ellipse cx="34" cy="18" rx="28" ry="12" fill="#d97706" stroke="#78350f" stroke-width="1.8"/><path d="M18 12 L25 22 M32 10 L39 22 M46 12 L51 20" stroke="#fef3c7" stroke-width="1.8" stroke-linecap="round"/>`;
+                    break;
+                case 'garlic':
+                    art = `<circle cx="27" cy="19" r="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.8"/><path d="M27 7 Q21 19 27 31 M27 7 Q33 19 27 31" stroke="#a8a29e" stroke-width="1.1" fill="none"/>`;
+                    break;
+                case 'paprika':
+                    art = `<rect x="11" y="10" width="22" height="28" rx="3.5" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.8"/><rect x="9" y="5" width="26" height="6" rx="2" fill="#eab308"/><rect x="14" y="17" width="16" height="11" fill="#fef3c7"/>`;
+                    break;
+                case 'broth':
+                    art = `<ellipse cx="27" cy="29" rx="16" ry="19" fill="#b45309" stroke="#7c2d12" stroke-width="1.8"/><rect x="20" y="6" width="14" height="8" fill="#9a3412"/><path d="M42 18 C50 18 50 34 42 34" fill="none" stroke="#7c2d12" stroke-width="3.2"/>`;
+                    break;
+                case 'egg':
+                    art = `<ellipse cx="34" cy="24" rx="27" ry="12" fill="#78350f" stroke="#451a03" stroke-width="1.8"/><ellipse cx="26" cy="18" rx="7.5" ry="10" fill="#fffbeb" stroke="#d6d3d1" stroke-width="1.4"/><ellipse cx="41" cy="19" rx="7.5" ry="10" fill="#fef3c7" stroke="#d6d3d1" stroke-width="1.4"/>`;
+                    break;
+                case 'apple_decoy':
+                    art = `<circle cx="19" cy="20" r="10" fill="#65a30d" stroke="#365314" stroke-width="1.4"/><circle cx="33" cy="22" r="10" fill="#84cc16" stroke="#365314" stroke-width="1.4"/>`;
+                    break;
+                case 'lamb':
+                    art = `<ellipse cx="47" cy="26" rx="40" ry="15" fill="#9a3412" stroke="#431407" stroke-width="1.8"/><path d="M20 24 C20 12 58 10 68 21 C73 27 64 34 44 34 C26 34 20 29 20 24 Z" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.5"/><line x1="66" y1="20" x2="80" y2="14" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/>`;
+                    break;
+                case 'rosemary':
+                    art = `<path d="M9 28 Q28 17 47 11" stroke="#15803d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M17 23 L14 15 M27 19 L24 11 M36 15 L34 8" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>`;
+                    break;
+                case 'olive_oil':
+                    art = `<rect x="10" y="17" width="16" height="31" rx="4" fill="#65a30d" stroke="#365314" stroke-width="1.8"/><rect x="15" y="6" width="6" height="12" fill="#65a30d"/><rect x="15" y="3" width="6" height="3.5" fill="#d97706"/>`;
+                    break;
+                case 'salt':
+                    art = `<rect x="11" y="12" width="21" height="24" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/><ellipse cx="21.5" cy="12" rx="10.5" ry="4" fill="#ffffff"/>`;
+                    break;
+                case 'sugar':
+                    art = `<path d="M9 17 L35 17 L32 34 L12 34 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/><path d="M11 17 Q22 9 33 17" fill="#ffffff"/>`;
+                    break;
+                case 'water':
+                    art = `<ellipse cx="22" cy="28" rx="14" ry="17" fill="#38bdf8" fill-opacity="0.72" stroke="#0284c7" stroke-width="1.8"/><rect x="16" y="7" width="12" height="6" fill="#0284c7"/>`;
+                    break;
+                case 'cinnamon':
+                    art = `<rect x="8" y="9" width="33" height="5.5" rx="2.5" fill="#92400e" transform="rotate(-10 24 12)"/><rect x="9" y="16" width="33" height="5.5" rx="2.5" fill="#78350f" transform="rotate(8 24 19)"/>`;
+                    break;
+                case 'lemon':
+                    art = `<ellipse cx="23" cy="15" rx="16" ry="10" fill="#facc15" stroke="#ca8a04" stroke-width="1.8"/>`;
+                    break;
+            }
+
+            return `
+            <g transform="translate(${item.x}, ${item.y})"
+               draggable="true"
+               ondragstart="handleDragStart(event, '${item.id}')"
+               onclick="handlePantryClick('${item.id}', ${item.x + item.w / 2}, ${item.y + item.h / 2})"
+               class="pov-clickable">
+                ${isSelected ? `<rect x="-3" y="-3" width="${item.w + 6}" height="${item.h + 15}" rx="10" fill="#facc15" fill-opacity="0.25" stroke="#facc15" stroke-width="1.8"/>` : ''}
+                ${art}
+                <rect x="-5" y="${item.h - 3}" width="${item.w + 10}" height="14" rx="7" fill="#1c110a" fill-opacity="0.88" stroke="${isSelected ? '#facc15' : '#78350f'}" stroke-width="1"/>
+                <text x="${item.w / 2}" y="${item.h + 6.5}" text-anchor="middle" font-size="8.5" font-weight="bold" fill="${isSelected ? '#fde047' : '#fef3c7'}">
+                    ${item.name}
+                </text>
+            </g>`;
+        }
+
+        function renderBoardItemVisual() {
+            if (!state.boardItem) return '';
+            const { itemId, chopped } = state.boardItem;
+
+            if (itemId === 'bread') {
+                return chopped
+                    ? `<g transform="translate(75, 42)" class="pop-in"><rect x="0" y="6" width="24" height="32" rx="5" fill="#d97706" stroke="#78350f" stroke-width="2"/><rect x="30" y="4" width="24" height="32" rx="5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="60" y="8" width="24" height="32" rx="5" fill="#d97706" stroke="#78350f" stroke-width="2"/></g>`
+                    : `<ellipse cx="115" cy="64" rx="44" ry="20" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>`;
+            }
+            if (itemId === 'garlic') {
+                return chopped
+                    ? `<g transform="translate(88, 52)" class="pop-in"><circle cx="10" cy="10" r="5" fill="#fef3c7"/><circle cx="24" cy="14" r="4.5" fill="#fffbeb"/><circle cx="38" cy="9" r="5" fill="#fef3c7"/><circle cx="20" cy="24" r="4.5" fill="#fffbeb"/><circle cx="34" cy="22" r="5" fill="#fef3c7"/></g>`
+                    : `<circle cx="115" cy="64" r="18" fill="#fafaf9" stroke="#a8a29e" stroke-width="2"/>`;
+            }
+            if (itemId === 'rosemary') {
+                return chopped
+                    ? `<g transform="translate(82, 48)" class="pop-in"><path d="M5 10 L25 22 M30 8 L50 20 M15 28 L42 32" stroke="#15803d" stroke-width="4" stroke-linecap="round"/></g>`
+                    : `<path d="M75 74 Q115 58 155 48" stroke="#15803d" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+            }
+            if (itemId === 'lemon') {
+                return chopped
+                    ? `<g transform="translate(86, 52)" class="pop-in"><path d="M6 12 Q18 4 30 14 M22 22 Q36 16 48 24 M10 28 Q24 24 38 30" stroke="#facc15" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`
+                    : `<ellipse cx="115" cy="64" rx="26" ry="16" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>`;
+            }
+            if (itemId === 'egg') {
+                return chopped
+                    ? `<g transform="translate(92, 42)" class="pop-in"><ellipse cx="24" cy="24" rx="22" ry="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><circle cx="18" cy="23" r="7" fill="#f59e0b"/><circle cx="30" cy="24" r="7" fill="#fbbf24"/></g>`
+                    : `<ellipse cx="115" cy="64" rx="14" ry="18" fill="#fffbeb" stroke="#d6d3d1" stroke-width="2"/>`;
+            }
+            return '';
+        }
+
+        function renderPotContentsVisuals() {
+            let svg = '';
+            if (state.potContents.includes('bread')) {
+                svg += `<ellipse cx="70" cy="48" rx="14" ry="6" fill="#d97706" stroke="#78350f" stroke-width="1"/><ellipse cx="118" cy="50" rx="13" ry="5.5" fill="#d97706" stroke="#78350f" stroke-width="1"/>`;
+            }
+            if (state.potContents.includes('garlic')) {
+                svg += `<circle cx="88" cy="43" r="3" fill="#fef3c7"/><circle cx="104" cy="54" r="3" fill="#fef3c7"/>`;
+            }
+            if (state.eggPoachedInPot) {
+                svg += `<ellipse cx="95" cy="48" rx="19" ry="9" fill="#ffffff" fill-opacity="0.92"/><circle cx="95" cy="48" r="6" fill="#f59e0b"/>`;
+            }
+            if (state.potContents.includes('lamb')) {
+                svg += `<ellipse cx="95" cy="46" rx="44" ry="15" fill="${state.roastingFinished ? '#b45309' : '#fca5a5'}" stroke="#78350f" stroke-width="2"/>`;
+            }
+            if (state.potContents.includes('rosemary')) {
+                svg += `<path d="M72 44 L96 40 M102 48 L122 44" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>`;
+            }
+            if (state.potContents.includes('cinnamon')) {
+                svg += `<rect x="78" y="44" width="32" height="5" rx="2" fill="#78350f" transform="rotate(-12 94 46)"/>`;
+            }
+            return svg;
+        }
+
+        function getBoardPromptText() {
+            if (!state.boardItem) return 'Доска и нож';
+            if (!state.boardItem.chopped) return 'Нажмите, чтобы обработать';
+            return 'В котёл';
+        }
+
+        /* =========================================================================
+           8. KITCHEN INTERACTION LOGIC (PRESERVING RECIPE SCROLL POSITION)
+           ========================================================================= */
+        function handleDragStart(ev, itemId) {
+            state.selectedItemId = itemId;
+            if (ev.dataTransfer) ev.dataTransfer.setData('text/plain', itemId);
+        }
+
+        function handleDropOnBoard(ev) {
+            ev.preventDefault();
+            const itemId = (ev.dataTransfer && ev.dataTransfer.getData('text/plain')) || state.selectedItemId;
+            if (itemId) placeItemOnBoard(itemId);
+        }
+
+        function handleDropOnCauldron(ev) {
+            ev.preventDefault();
+            const itemId = (ev.dataTransfer && ev.dataTransfer.getData('text/plain')) || state.selectedItemId;
+            if (state.boardItem && state.boardItem.chopped) {
+                transferBoardItemToPot();
+            } else if (itemId) {
+                addItemDirectlyToPot(itemId);
+            }
+        }
+
+        function handlePantryClick(itemId, cx, cy) {
+            const recipe = RECIPES[state.recipeIdx];
+            if (state.stepIdx >= recipe.steps.length) return;
+
+            const itemObj = PANTRY_ITEMS.find(p => p.id === itemId);
+            if (itemObj && itemObj.decoyHint) {
+                SoundEngine.playError();
+                state.kitchenNotice = `«${itemObj.decoyHint}»`;
+                render();
+                return;
+            }
+
+            const expectedStep = recipe.steps[state.stepIdx];
+            if (itemId !== expectedStep.itemId) {
+                SoundEngine.playError();
+                state.kitchenNotice = '«Этот продукт сейчас не по порядку рецепта.»';
+                render();
+                return;
+            }
+
+            state.kitchenNotice = '';
+            state.selectedItemId = itemId;
+            triggerHandReach(cx, cy);
+            SoundEngine.playChime(587.33, 0.25);
+
+            if (expectedStep.action === 'prep_then_pot') {
+                placeItemOnBoard(itemId);
+            } else {
+                render();
+            }
+        }
+
+        function placeItemOnBoard(itemId) {
+            const recipe = RECIPES[state.recipeIdx];
+            if (state.stepIdx >= recipe.steps.length) return;
+            const expectedStep = recipe.steps[state.stepIdx];
+
+            if (itemId !== expectedStep.itemId) {
+                SoundEngine.playError();
+                state.kitchenNotice = '«Этот продукт сейчас не по порядку рецепта.»';
+                render();
+                return;
+            }
+            if (expectedStep.action !== 'prep_then_pot') {
+                SoundEngine.playError();
+                state.kitchenNotice = '«Этот ингредиент отправляется сразу в котёл.»';
+                render();
+                return;
+            }
+
+            state.kitchenNotice = '';
+            state.boardItem = { itemId, chopped: false };
+            state.selectedItemId = null;
+            triggerHandReach(300, 230);
+            SoundEngine.playChime(659.25, 0.25);
+            render();
+        }
+
+        function handleBoardInteract() {
+            if (!state.boardItem) {
+                if (state.selectedItemId) placeItemOnBoard(state.selectedItemId);
+                return;
+            }
+
+            if (!state.boardItem.chopped) {
+                state.knifeChopping = true;
+                state.kitchenNotice = '';
+                SoundEngine.playChop();
+                state.boardItem.chopped = true;
+                triggerHandReach(300, 230);
+                render();
+                setTimeout(() => {
+                    state.knifeChopping = false;
+                    render();
+                }, 450);
+            } else {
+                transferBoardItemToPot();
+            }
+        }
+
+        function transferBoardItemToPot() {
+            if (!state.boardItem || !state.boardItem.chopped) return;
+            const itemId = state.boardItem.itemId;
+            state.boardItem = null;
+            completeCurrentCookingStep(itemId);
+        }
+
+        function handleCauldronInteract() {
+            const recipe = RECIPES[state.recipeIdx];
+            if (state.stepIdx >= recipe.steps.length) {
+                state.potStirCount++;
+                SoundEngine.playSplash();
+                render();
+                return;
+            }
+
+            if (state.boardItem && state.boardItem.chopped) {
+                transferBoardItemToPot();
+                return;
+            }
+
+            if (state.boardItem && !state.boardItem.chopped) {
+                SoundEngine.playError();
+                state.kitchenNotice = '«Сначала обработай продукт на разделочной доске.»';
+                render();
+                return;
+            }
+
+            if (state.selectedItemId) {
+                addItemDirectlyToPot(state.selectedItemId);
+                return;
+            }
+
+            state.potStirCount++;
+            triggerHandReach(300, 110);
+            SoundEngine.playSplash();
+            render();
+        }
+
+        function addItemDirectlyToPot(itemId) {
+            const recipe = RECIPES[state.recipeIdx];
+            const expectedStep = recipe.steps[state.stepIdx];
+            if (!expectedStep) return;
+
+            if (itemId !== expectedStep.itemId) {
+                SoundEngine.playError();
+                state.kitchenNotice = '«Не тот ингредиент для текущего шага.»';
+                render();
+                return;
+            }
+
+            if (expectedStep.action === 'prep_then_pot') {
+                SoundEngine.playError();
+                state.kitchenNotice = '«Сначала подготовь этот ингредиент на доске.»';
+                render();
+                return;
+            }
+
+            state.kitchenNotice = '';
+            state.selectedItemId = null;
+            completeCurrentCookingStep(itemId);
+        }
+
+        function completeCurrentCookingStep(itemId) {
+            const recipe = RECIPES[state.recipeIdx];
+            state.potContents.push(itemId);
+            state.potStirCount++;
+            state.kitchenNotice = '';
+            triggerHandReach(300, 105);
+            SoundEngine.playSplash();
+
+            if (itemId === 'paprika') state.potColor = '#b91c1c';
+            if (itemId === 'broth') state.potColor = '#c2410c';
+            if (recipe.id === 'sopa' && itemId === 'egg') state.eggPoachedInPot = true;
+            if (recipe.id === 'lechazo' && itemId === 'salt') state.roastingFinished = true;
+            if (recipe.id === 'yemas' && itemId === 'sugar') state.potColor = '#f59e0b';
+            if (recipe.id === 'yemas' && itemId === 'lemon') state.potColor = '#fbbf24';
+
+            state.stepIdx++;
+
+            if (state.stepIdx >= recipe.steps.length) {
+                if (!state.completedDishes.includes(recipe.id)) {
+                    state.completedDishes.push(recipe.id);
+                }
+                SoundEngine.playSuccessChord();
+            }
+            render();
+        }
+
+        function startNextRecipe() {
+            if (state.recipeIdx < RECIPES.length - 1) {
+                state.recipeIdx++;
+                state.stepIdx = 0;
+                state.potContents = [];
+                state.boardItem = null;
+                state.selectedItemId = null;
+                state.eggPoachedInPot = false;
+                state.roastingFinished = false;
+                state.kitchenNotice = '';
+                state.scrollOpen = true;
+                state.recipeScrollTop = 0;
+                state.shouldResetRecipeScroll = true;
+                state.potColor = state.recipeIdx === 1 ? '#7c2d12' : '#d97706';
+                SoundEngine.playChime(587.33, 0.3);
+                render();
+            }
+        }
+
+        /* =========================================================================
+           9. ACT III & ACT IV — TABLE SETTING & FULL CHRISTMAS FEAST ON TABLE
+           ========================================================================= */
+        function renderAct2() {
+            const allTableSet = state.tablecloth && state.tableware && state.decorations;
+            return `
+            <div class="pop-in">
+                <div class="scene-frame">
+                    ${renderPOVHallTableSVG(false)}
+
+                    <div class="parchment-scroll" style="padding:14px 16px; border-top:3px solid #b45309; display:flex; flex-direction:column; gap:10px;">
+                        <div>
+                            <span class="badge-act">Действие III • Сервировка стола</span>
+                            <p style="margin:4px 0 0 0; font-size:13px; font-weight:700; color:#1c1917;">
+                                Накройте скатерть, расставьте посуду и рождественские украшения.
+                            </p>
+                        </div>
+
+                        ${allTableSet ? `
+                        <button onclick="goToAct(3)" class="btn-gold btn-full-width">
+                            Поставить блюда на стол ➔
+                        </button>` : ''}
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderAct3() {
+            const f = state.feastPlaced;
+            const allFoodOnTable = Object.values(f).every(Boolean);
+            const activeDish = state.activeDishPopupId ? FEAST_LIST.find(i => i.id === state.activeDishPopupId) : null;
+
+            return `
+            <div class="pop-in">
+                <div class="scene-frame">
+                    ${renderPOVHallTableSVG(true)}
+
+                    <!-- Compact Info Scroll ONLY when user clicks a specific dish on the table -->
+                    ${activeDish ? `
+                    <div class="parchment-scroll pop-in" style="margin:10px 12px; padding:10px 14px; border-radius:14px; display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+                        <div>
+                            <p class="font-storybook" style="margin:0 0 2px 0; font-weight:700; font-size:1.05rem; color:#6b1122;">${activeDish.label}</p>
+                            <p style="margin:0; font-size:12.5px; color:#1c1917; line-height:1.4;">${activeDish.desc}</p>
+                        </div>
+                        <button onclick="closeDishPopup()" class="toggle-scroll-btn">Закрыть</button>
+                    </div>` : ''}
+
+                    ${!state.candlesLitAndSeated ? `
+                    <div class="parchment-scroll" style="padding:14px 16px; border-top:3px solid #b45309; display:flex; flex-direction:column; gap:10px;">
+                        <div>
+                            <span class="badge-act">Действие IV • Пир Nochebuena</span>
+                            <p style="margin:4px 0 0 0; font-size:13px; font-weight:700; color:#1c1917;">
+                                Расставьте блюда, закуски, сладости и напитки по столу и зажгите свечи.
+                            </p>
+                        </div>
+
+                        ${allFoodOnTable ? `
+                        <button onclick="lightCandlesAndGather()" class="btn-wine btn-full-width">
+                            Зажечь свечи и сесть за большой стол
+                        </button>` : ''}
+                    </div>` : `
+                    <!-- CLEAN FINAL CHRISTMAS GREETING CARD -->
+                    <div class="parchment-scroll pop-in" style="padding:18px 20px; border-top:3px solid #d97706;">
+                        <div style="max-width:650px; margin:0 auto; text-align:center;">
+                            <span class="badge-act">¡Feliz Navidad y Buen Camino! • Кастилия и Леон</span>
+                            <h2 class="font-storybook" style="margin:8px 0; font-size:1.7rem; font-weight:700; color:#6b1122;">
+                                С Рождеством из таверны «Posada de Castilla»!
+                            </h2>
+                            <p class="font-storybook" style="margin:0 0 14px 0; font-size:1.1rem; font-style:italic; color:#451a03; line-height:1.5;">
+                                «Пусть в эту святую ночь Nochebuena в твоём доме горит тёплый очаг, за столом собираются самые близкие люди, звучат искренние пожелания и добрые слова, а дорога жизни всегда ведёт к свету и уюту!»
+                            </p>
+                            <button onclick="restartWholeGame()" class="btn-wine">
+                                Пройти историю заново
+                            </button>
+                        </div>
+                    </div>`}
+                </div>
+            </div>`;
+        }
+
+        function renderPOVHallTableSVG(isFeastPhase) {
+            const f = state.feastPlaced;
+            const lit = state.candlesLitAndSeated;
+
+            /*
+              Unified SVG coordinate system: viewBox="0 0 600 320"
+              Tabletop polygon:
+              Top edge: y = 96, x from 140 to 460 (width = 320, center = 300)
+              Bottom edge: y = 320, x from 65 to 535 (width = 470, center = 300)
+              Every dish uses native SVG transform="translate(x, y)" inside this 600x320 coordinate space!
+            */
+            return `
+            <svg viewBox="0 0 600 320" class="scene-svg" role="img" aria-label="Большой рождественский стол в таверне Posada de Castilla">
+                <defs>
+                    <radialGradient id="hallGlow" cx="50%" cy="42%" r="58%">
+                        <stop offset="0%" stop-color="#fbbf24" stop-opacity="${lit ? '0.52' : '0.24'}"/>
+                        <stop offset="100%" stop-color="#160c06" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="linenPOV" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ede0c8"/>
+                        <stop offset="100%" stop-color="#fcf6ea"/>
+                    </linearGradient>
+                </defs>
+
+                <rect width="600" height="320" fill="#1d1109"/>
+                <ellipse cx="300" cy="135" rx="285" ry="145" fill="url(#hallGlow)"/>
+
+                <!-- Overhead Holly Garland -->
+                <path d="M8 12 Q150 46 300 15 Q450 46 592 12" stroke="#166534" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <circle cx="120" cy="27" r="4" fill="#dc2626"/><circle cx="218" cy="25" r="4" fill="#eab308"/>
+                <circle cx="382" cy="25" r="4" fill="#eab308"/><circle cx="480" cy="27" r="4" fill="#dc2626"/>
+
+                <!-- Gathered Guests at Back of Table when Candles Lit -->
+                ${lit ? `
+                <g class="pop-in">
+                    <!-- Left Guest -->
+                    <g transform="translate(138, 22) scale(0.74)">
+                        <path d="M14 70 C14 44 76 44 76 70 L84 115 L6 115 Z" fill="#78350f"/>
+                        <circle cx="45" cy="32" r="19" fill="#ecc098"/>
+                        <path d="M24 26 Q45 8 66 26" fill="#451a03"/>
+                        <circle cx="39" cy="30" r="2" fill="#1c1917"/><circle cx="51" cy="30" r="2" fill="#1c1917"/>
+                        <path d="M39 39 Q45 45 51 39" stroke="#7f1d1d" stroke-width="2" fill="none"/>
+                    </g>
+
+                    <!-- Center Innkeeper Don Rodrigo -->
+                    <g transform="translate(258, 12) scale(0.75)">
+                        <path d="M14 78 C14 48 96 48 96 78 L106 125 L4 125 Z" fill="#6b1122"/>
+                        <path d="M30 72 L80 72 L86 125 L24 125 Z" fill="#fef3c7"/>
+                        <circle cx="55" cy="36" r="22" fill="#ecc098"/>
+                        <path d="M33 36 C33 62 77 62 77 36 C68 46 42 46 33 36 Z" fill="#57534e"/>
+                        <circle cx="48" cy="31" r="2.2" fill="#1c1917"/><circle cx="62" cy="31" r="2.2" fill="#1c1917"/>
+                        <ellipse cx="55" cy="16" rx="24" ry="7" fill="#292524"/>
+                    </g>
+
+                    <!-- Right Guest -->
+                    <g transform="translate(390, 22) scale(0.74)">
+                        <path d="M14 70 C14 44 76 44 76 70 L84 115 L6 115 Z" fill="#166534"/>
+                        <circle cx="45" cy="32" r="19" fill="#f5cba7"/>
+                        <path d="M25 30 C25 10 65 10 65 30" fill="#44403c"/>
+                        <circle cx="39" cy="30" r="2" fill="#1c1917"/><circle cx="51" cy="30" r="2" fill="#1c1917"/>
+                        <path d="M39 39 Q45 45 51 39" stroke="#991b1b" stroke-width="2" fill="none"/>
+                    </g>
+
+                    <!-- Toast Banner -->
+                    <g transform="translate(205, 6)">
+                        <rect x="0" y="0" width="190" height="22" rx="11" fill="#6b1122" stroke="#eab308" stroke-width="1.6"/>
+                        <text x="95" y="14.5" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fef08a">
+                            ¡Feliz Navidad, путник!
+                        </text>
+                    </g>
+                </g>` : ''}
+
+                <!-- WIDE OAK DINING TABLE (x: 140..460 at top y=96; x: 65..535 at bottom y=320) -->
+                <polygon points="140,96 460,96 535,320 65,320" fill="#693c1e" stroke="#361c0c" stroke-width="3" stroke-linejoin="round"/>
+
+                <!-- Layer 1: Castilian Linen Tablecloth & Crimson Embroidered Runner -->
+                ${state.tablecloth ? `
+                <g class="pop-in">
+                    <polygon points="140,96 460,96 535,320 65,320" fill="url(#linenPOV)" stroke="#b45309" stroke-width="2"/>
+                    <polygon points="274,96 326,96 346,320 254,320" fill="#6b1122"/>
+                    <line x1="274" y1="96" x2="254" y2="320" stroke="#eab308" stroke-width="2"/>
+                    <line x1="326" y1="96" x2="346" y2="320" stroke="#eab308" stroke-width="2"/>
+                </g>` : ''}
+
+                <!-- Layer 2: Plates & Wine Glasses at 4 Corner Settings -->
+                ${state.tableware ? `
+                <g class="pop-in">
+                    ${[
+                        { x: 164, y: 112, s: 0.56 },
+                        { x: 436, y: 112, s: 0.56 },
+                        { x: 112, y: 286, s: 0.72 },
+                        { x: 488, y: 286, s: 0.72 }
+                    ].map(p => `
+                        <g transform="translate(${p.x}, ${p.y}) scale(${p.s})">
+                            <ellipse cx="0" cy="0" rx="28" ry="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+                            <ellipse cx="0" cy="0" rx="17" ry="6" fill="none" stroke="#d97706" stroke-width="1.4"/>
+                            <polygon points="23,-22 35,-22 31,-10 27,-10" fill="#e2e8f0" fill-opacity="0.75" stroke="#94a3b8" stroke-width="1"/>
+                            <polygon points="24.5,-17 33.5,-17 31,-10.5 27,-10.5" fill="#6b1122"/>
+                            <line x1="29" y1="-10" x2="29" y2="-3" stroke="#cbd5e1" stroke-width="2"/>
+                        </g>
+                    `).join('')}
+                </g>` : ''}
+
+                <!-- Layer 3: Center Holly Garland, Pinecones & Candles along the Runner -->
+                ${state.decorations ? `
+                <g onclick="${isFeastPhase && Object.values(f).every(Boolean) && !lit ? 'lightCandlesAndGather()' : ''}"
+                   class="pop-in ${isFeastPhase && Object.values(f).every(Boolean) && !lit ? 'pov-clickable pov-pulse-hint' : ''}">
+                    <path d="M300 104 L300 310" stroke="#15803d" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="295" cy="134" r="3" fill="#dc2626"/><circle cx="305" cy="137" r="3" fill="#dc2626"/>
+                    <ellipse cx="300" cy="210" rx="4.5" ry="3.2" fill="#78350f"/>
+                    <circle cx="295" cy="296" r="3" fill="#dc2626"/><circle cx="305" cy="300" r="3" fill="#dc2626"/>
+
+                    ${[116, 266].map(cy => `
+                        <ellipse cx="300" cy="${cy}" rx="8.5" ry="3.5" fill="#9a3412" stroke="#431407" stroke-width="1.4"/>
+                        <rect x="296.5" y="${cy - 18}" width="7" height="18" rx="1.8" fill="#fef3c7"/>
+                        ${(!isFeastPhase || lit) ? `
+                            <ellipse cx="300" cy="${cy - 23}" rx="3.4" ry="5.5" fill="#fbbf24" class="flame-anim-fast"/>
+                            <circle cx="300" cy="${cy - 23}" r="11" fill="#fde047" opacity="0.32"/>
+                        ` : `
+                            <line x1="300" y1="${cy - 18}" x2="300" y2="${cy - 22}" stroke="#1c1917" stroke-width="1.8"/>
+                        `}
+                    `).join('')}
+                </g>` : ''}
+
+                <!-- =========================================================================
+                     6 FEAST POSITIONS ON THE TABLE USING NATIVE SVG transform="translate(x, y)"
+                     ========================================================================= -->
+
+                <!-- 1. Drinks (Ribera del Duero + Clay Pitcher of Warm Mosto) at Upper Table Sides -->
+                ${f.drinks ? `
+                <g class="pop-in pov-clickable" onclick="openDishPopup('drinks')">
+                    <!-- Ribera del Duero Bottle & Glass at translate(228, 114) -->
+                    <g transform="translate(228, 114)">
+                        <rect x="-10" y="-22" width="13" height="28" rx="3" fill="#1c1917" stroke="#57534e" stroke-width="1.1"/>
+                        <rect x="-6" y="-31" width="5" height="10" fill="#6b1122"/>
+                        <rect x="-8.5" y="-14" width="10" height="9" fill="#fef3c7"/>
+                        <polygon points="8,-12 18,-12 15,-2 11,-2" fill="#e2e8f0" fill-opacity="0.75" stroke="#94a3b8" stroke-width="0.9"/>
+                        <polygon points="9,-8 17,-8 15,-2.5 11,-2.5" fill="#6b1122"/>
+                        <line x1="13" y1="-2" x2="13" y2="4" stroke="#cbd5e1" stroke-width="1.6"/>
+                        <rect x="-26" y="8" width="52" height="12" rx="6" fill="#fef3c7" stroke="#9a3412" stroke-width="1"/>
+                        <text x="0" y="16.5" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#451a03">Ribera</text>
+                    </g>
+                    <!-- Clay Pitcher & Mug of Warm Spiced Mosto at translate(372, 114) -->
+                    <g transform="translate(372, 114)">
+                        <ellipse cx="-6" cy="-5" rx="11" ry="14" fill="#b45309" stroke="#7c2d12" stroke-width="1.5"/>
+                        <rect x="-12" y="-21" width="12" height="5" rx="1.5" fill="#9a3412"/>
+                        <path d="M4 -13 C11 -13 11 1 4 1" fill="none" stroke="#7c2d12" stroke-width="2.4"/>
+                        <rect x="-4" y="-27" width="3.5" height="11" rx="1.2" transform="rotate(20 -2 -22)" fill="#78350f"/>
+                        <path d="M-8 -20 Q-4 -26 0 -22" stroke="#fde68a" stroke-width="1.8" fill="none" class="steam-1"/>
+                        <rect x="-26" y="8" width="52" height="12" rx="6" fill="#fef3c7" stroke="#9a3412" stroke-width="1"/>
+                        <text x="0" y="16.5" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#451a03">Mosto</text>
+                    </g>
+                </g>` : ''}
+
+                <!-- 2. Christmas Sweets (Turrón, Polvorones y Mantecados) at Left-Mid translate(195, 162) -->
+                ${f.sweets ? `
+                <g transform="translate(195, 162)" class="pop-in pov-clickable" onclick="openDishPopup('sweets')">
+                    <ellipse cx="0" cy="2" rx="34" ry="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+                    <rect x="-20" y="-6" width="20" height="8" rx="2" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+                    <rect x="-17" y="0" width="20" height="8" rx="2" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+                    <ellipse cx="14" cy="-3" rx="9.5" ry="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+                    <ellipse cx="12" cy="5" rx="8.5" ry="4.8" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+                    <rect x="-34" y="14" width="68" height="12" rx="6" fill="#fef3c7" stroke="#9a3412" stroke-width="1"/>
+                    <text x="0" y="22.5" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#451a03">Turrón</text>
+                </g>` : ''}
+
+                <!-- 3. Lechazo asado (Roasted Lamb) at Right-Mid translate(402, 168) -->
+                ${f.lechazo ? `
+                <g transform="translate(402, 168)" class="pop-in pov-clickable" onclick="openDishPopup('lechazo')">
+                    <g transform="scale(0.54)">
+                        ${getFinishedDishArtworkSVG('lechazo')}
+                    </g>
+                    <rect x="-38" y="18" width="76" height="12" rx="6" fill="#fef3c7" stroke="#9a3412" stroke-width="1"/>
+                    <text x="0" y="26.5" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#451a03">Lechazo asado</text>
+                </g>` : ''}
+
+                <!-- 4. Sopa de ajo (Garlic Soup in Cazuela) at Left-Front translate(178, 224) -->
+                ${f.sopa ? `
+                <g transform="translate(178, 224)" class="pop-in pov-clickable" onclick="openDishPopup('sopa')">
+                    <g transform="scale(0.5)">
+                        ${getFinishedDishArtworkSVG('sopa')}
+                    </g>
+                    <rect x="-34" y="17" width="68" height="12" rx="6" fill="#fef3c7" stroke="#9a3412" stroke-width="1"/>
+                    <text x="0" y="25.5" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#451a03">Sopa de ajo</text>
+                </g>` : ''}
+
+                <!-- 5. Castilian Tapas Board (Jamón, Queso Zamorano, Morcilla) at Right-Front translate(422, 232) -->
+                ${f.tapas ? `
+                <g transform="translate(422, 232)" class="pop-in pov-clickable" onclick="openDishPopup('tapas')">
+                    <rect x="-38" y="-12" width="76" height="26" rx="6.5" fill="#a1622f" stroke="#5c3419" stroke-width="1.8"/>
+                    <!-- Jamón -->
+                    <ellipse cx="-20" cy="1" rx="12" ry="6.5" fill="#991b1b" stroke="#7f1d1d" stroke-width="1"/>
+                    <path d="M-26 0 Q-20 -2.5 -14 1.5" stroke="#fecaca" stroke-width="1.3" fill="none"/>
+                    <!-- Queso Zamorano -->
+                    <polygon points="-3,-7 13,-9 10,2 -5,2" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+                    <polygon points="0,-3 16,-5 13,6 -2,6" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>
+                    <!-- Morcilla de Burgos -->
+                    <circle cx="23" cy="-2" r="5.5" fill="#1c1917" stroke="#44403c" stroke-width="1"/>
+                    <circle cx="26" cy="5.5" r="5.5" fill="#1c1917" stroke="#44403c" stroke-width="1"/>
+                    <rect x="-32" y="15" width="64" height="12" rx="6" fill="#fef3c7" stroke="#9a3412" stroke-width="1"/>
+                    <text x="0" y="23.5" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#451a03">Закуски</text>
+                </g>` : ''}
+
+                <!-- 6. Yemas de Santa Teresa at Center-Front translate(256, 272) -->
+                ${f.yemas ? `
+                <g transform="translate(256, 272)" class="pop-in pov-clickable" onclick="openDishPopup('yemas')">
+                    <g transform="scale(0.48)">
+                        ${getFinishedDishArtworkSVG('yemas')}
+                    </g>
+                    <rect x="-36" y="14" width="72" height="12" rx="6" fill="#fef3c7" stroke="#9a3412" stroke-width="1"/>
+                    <text x="0" y="22.5" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#451a03">Yemas de Ávila</text>
+                </g>` : ''}
+
+                <!-- SIDE TRAYS (Act III Table Setting vs. Act IV Feast Platters) -->
+                ${!isFeastPhase ? `
+                    ${!state.tablecloth ? `
+                    <g onclick="placeSettingLayer('tablecloth')" class="pov-clickable pov-pulse-hint" transform="translate(10, 155)">
+                        <rect x="0" y="0" width="88" height="50" rx="10" fill="#faf3e3" stroke="#881337" stroke-width="2.5"/>
+                        <line x1="6" y1="40" x2="82" y2="40" stroke="#881337" stroke-width="3"/>
+                        <text x="44" y="21" text-anchor="middle" font-size="9" font-weight="bold" fill="#451a03">Льняная</text>
+                        <text x="44" y="32" text-anchor="middle" font-size="9" font-weight="bold" fill="#451a03">скатерть</text>
+                    </g>` : ''}
+
+                    ${state.tablecloth && !state.tableware ? `
+                    <g onclick="placeSettingLayer('tableware')" class="pov-clickable pov-pulse-hint" transform="translate(502, 155)">
+                        <ellipse cx="44" cy="26" rx="38" ry="18" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+                        <text x="44" y="24" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">Посуда</text>
+                        <text x="44" y="34" text-anchor="middle" font-size="9" font-weight="bold" fill="#6b1122">и бокалы</text>
+                    </g>` : ''}
+
+                    ${state.tableware && !state.decorations ? `
+                    <g onclick="placeSettingLayer('decorations')" class="pov-clickable pov-pulse-hint" transform="translate(10, 218)">
+                        <rect x="0" y="0" width="90" height="50" rx="10" fill="#166534" stroke="#eab308" stroke-width="2"/>
+                        <text x="45" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#fef08a">Свечи и</text>
+                        <text x="45" y="33" text-anchor="middle" font-size="9" font-weight="bold" fill="#fef08a">падуб (Acebo)</text>
+                    </g>` : ''}
+                ` : `
+                    ${[
+                        { id: 'sopa', label: 'Sopa de ajo', x: 8, y: 122 },
+                        { id: 'lechazo', label: 'Lechazo asado', x: 8, y: 174 },
+                        { id: 'yemas', label: 'Yemas de Ávila', x: 8, y: 226 },
+                        { id: 'tapas', label: 'Закуски', x: 492, y: 122 },
+                        { id: 'sweets', label: 'Turrón и сладости', x: 492, y: 174 },
+                        { id: 'drinks', label: 'Рибера и mosto', x: 492, y: 226 }
+                    ].map(tray => !f[tray.id] ? `
+                        <g onclick="placeFeastDish('${tray.id}')"
+                           class="pov-clickable pov-pulse-hint"
+                           transform="translate(${tray.x}, ${tray.y})">
+                            <rect x="0" y="0" width="100" height="40" rx="10" fill="#2b170c" stroke="#f59e0b" stroke-width="1.8"/>
+                            <text x="50" y="18" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#fef3c7">${tray.label}</text>
+                            <text x="50" y="30" text-anchor="middle" font-size="7.5" fill="#fbbf24">На стол</text>
+                        </g>` : '').join('')}
+                `}
+
+                ${getFirstPersonHandsSVG()}
+            </svg>`;
+        }
+
+        function placeSettingLayer(layer) {
+            if (layer === 'tablecloth') {
+                state.tablecloth = true;
+                triggerHandReach(300, 190);
+                SoundEngine.playChime(523.25, 0.35);
+            } else if (layer === 'tableware') {
+                state.tableware = true;
+                triggerHandReach(300, 190);
+                SoundEngine.playChime(659.25, 0.35);
+            } else if (layer === 'decorations') {
+                state.decorations = true;
+                triggerHandReach(300, 180);
+                SoundEngine.playSuccessChord();
+            }
+            render();
+        }
+
+        function placeFeastDish(dishId) {
+            state.feastPlaced[dishId] = true;
+            triggerHandReach(300, 190);
+            SoundEngine.playChime(740, 0.35);
+            render();
+        }
+
+        function openDishPopup(dishId) {
+            state.activeDishPopupId = dishId;
+            SoundEngine.playChime(659.25, 0.25);
+            render();
+        }
+
+        function closeDishPopup() {
+            state.activeDishPopupId = null;
+            render();
+        }
+
+        function lightCandlesAndGather() {
+            state.candlesLitAndSeated = true;
+            triggerHandReach(300, 150);
+            SoundEngine.playSuccessChord();
+            render();
+        }
+
+        function restartWholeGame() {
+            state.act = 0;
+            state.maxUnlockedAct = 0;
+            state.warmDrinkConsumed = false;
+            state.donRodrigoLine = '«¡Bienvenido, путник! Холод на Камино пробирает до костей. Согреешься у очага или сразу повяжешь фартук к ужину?»';
+            state.recipeIdx = 0;
+            state.stepIdx = 0;
+            state.completedDishes = [];
+            state.scrollOpen = true;
+            state.recipeScrollTop = 0;
+            state.shouldResetRecipeScroll = true;
+            state.selectedItemId = null;
+            state.boardItem = null;
+            state.potContents = [];
+            state.potColor = '#78350f';
+            state.eggPoachedInPot = false;
+            state.roastingFinished = false;
+            state.kitchenNotice = '';
+            state.tablecloth = false;
+            state.tableware = false;
+            state.decorations = false;
+            state.feastPlaced = { sopa: false, lechazo: false, yemas: false, tapas: false, sweets: false, drinks: false };
+            state.candlesLitAndSeated = false;
+            state.activeDishPopupId = null;
+            SoundEngine.playChime(523.25, 0.3);
+            render();
+        }
+
+        function updateStepper() {
+            for (let i = 0; i <= 3; i++) {
+                const el = document.getElementById(`step-pill-${i}`);
+                if (!el) continue;
+                el.className = 'act-pill ';
+                if (state.act === i) el.className += 'act-pill-active';
+                else if (i <= state.maxUnlockedAct) el.className += 'act-pill-unlocked';
+                else el.className += 'act-pill-locked';
+            }
+        }
+
+        function render() {
+            captureRecipeScroll();
+
+            updateStepper();
+            updateSoundButtonUI();
+            const stage = document.getElementById('appStage');
+            if (state.act === 0) stage.innerHTML = renderAct0();
+            else if (state.act === 1) stage.innerHTML = renderAct1();
+            else if (state.act === 2) stage.innerHTML = renderAct2();
+            else stage.innerHTML = renderAct3();
+
+            restoreRecipeScroll();
+            updateWarmthVisual();
+        }
+
+        /* =========================================================================
+           10. AMBIENT SNOWFLAKES & GOLDEN SPARKS
+           ========================================================================= */
+        function initSnowCanvas() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+            window.addEventListener('resize', () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+
+            const flakes = Array.from({ length: 42 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 2 + 0.8,
+                vy: Math.random() * 0.55 + 0.25,
+                vx: (Math.random() - 0.5) * 0.35,
+                gold: Math.random() < 0.3,
+                a: Math.random() * 0.45 + 0.2
+            }));
+
+            function loop() {
+                ctx.clearRect(0, 0, w, h);
+                for (const f of flakes) {
+                    f.y += f.vy;
+                    f.x += f.vx + Math.sin(f.y * 0.015) * 0.2;
+                    if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+                    if (f.x > w) f.x = 0;
+                    if (f.x < 0) f.x = w;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = f.gold ? `rgba(251,191,36,${f.a})` : `rgba(255,250,240,${f.a * 0.7})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        window.onload = function () {
+            initSnowCanvas();
+            render();
+        };
+    </script>
+</body>
+</html>
